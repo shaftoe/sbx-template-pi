@@ -1,86 +1,87 @@
-# This is a **mixin** kit — it stacks on top of an agent kit (pi or pi-base)
-# to add shared workspace files, skills, and a custom AGENTS.md supplement.
+# This is a **mixin** kit — it stacks on top of a sandbox kit (pi or pi-base)
+# to add shared skills, workspace configs, and git safety settings.
 #
 # Usage:
-#   sbx run --kit ./sbx-kit/ --kit ./sbx-kits/pi-extras/ pi
-#   sbx run --kit ./sbx-kits/pi-base/ --kit ./sbx-kits/pi-extras/ pi
+#   sbx run ./sbx-kits/pi/ --kit ./sbx-kits/pi-extras/
+#   sbx run ./sbx-kits/pi-base/ --kit ./sbx-kits/pi-extras/
 #
 # From GitHub:
 #   sbx run \
-#     --kit "git+https://github.com/shaftoe/sbx-template-pi.git#dir=sbx-kits/pi-base" \
-#     --kit "git+https://github.com/shaftoe/sbx-template-pi.git#dir=sbx-kits/pi-extras" \
+#     "git+https://github.com/shaftoe/sbx-template-pi.git#dir=sbx-kits/pi-base" \
+#     --kit "git+https://github.com/shaftoe/sbx-template-pi.git#dir=sbx-kits/pi-extras"
 #     pi
 
-schemaVersion: "1"
+schemaVersion: "2"
 kind: mixin
 name: pi-extras
 displayName: Pi extras (mixin)
 description: >
-  Stacks on any Pi agent kit.  Adds shared skills, workspace configs,
+  Stacks on any Pi sandbox kit.  Adds shared skills, workspace configs,
   and git safety settings for the sandbox environment.
 
-credentials:
-  sources:
-    deepseek:
-      env:
-        - DEEPSEEK_API_KEY
-    freestyle:
-      env:
-        - FREESTYLE_API_KEY
-    stepfun:
-      env:
-        - STEP_API_KEY
-    tavily:
-      env:
-        - TAVILY_API_KEY
-    zai:
-      env:
-        - ZAI_API_KEY
+requires:
+  agent: pi
 
 # ---------------------------------------------------------------------------
-# Environment — proxy-managed secrets injected into the sandbox.
+# Credentials — proxy-managed secrets injected into the sandbox.
 # ---------------------------------------------------------------------------
-environment:
-  proxyManaged:
-    - DEEPSEEK_API_KEY
-    - FREESTYLE_API_KEY
-    - STEP_API_KEY
-    - TAVILY_API_KEY
-    - ZAI_API_KEY
+credentials:
+  - service: deepseek
+    apiKey:
+      name: DEEPSEEK_API_KEY
+      proxyManaged: true
+      inject:
+        - domain: api.deepseek.com
+          scheme: bearer
+
+  - service: freestyle
+    apiKey:
+      name: FREESTYLE_API_KEY
+      proxyManaged: true
+      inject:
+        - domain: api.freestyle.sh
+          scheme: bearer
+
+  - service: stepfun
+    apiKey:
+      name: STEP_API_KEY
+      proxyManaged: true
+      inject:
+        - domain: api.stepfun.ai
+          scheme: bearer
+
+  - service: tavily
+    apiKey:
+      name: TAVILY_API_KEY
+      proxyManaged: true
+      inject:
+        - domain: api.tavily.com
+          scheme: bearer
+
+  - service: zai
+    apiKey:
+      name: ZAI_API_KEY
+      proxyManaged: true
+      inject:
+        - domain: api.z.ai
+          scheme: bearer
 
 # ---------------------------------------------------------------------------
 # Network — additional domains this mixin needs
 # ---------------------------------------------------------------------------
-network:
-  serviceDomains:
-    api.tavily.com: tavily
-    api.deepseek.com: deepseek
-    api.freestyle.sh: freestyle
-    api.stepfun.ai: stepfun
-  serviceAuth:
-    tavily:
-      headerName: Authorization
-      valueFormat: "Bearer %s"
-    deepseek:
-      headerName: Authorization
-      valueFormat: "Bearer %s"
-    freestyle:
-      headerName: Authorization
-      valueFormat: "Bearer %s"
-    stepfun:
-      headerName: Authorization
-      valueFormat: "Bearer %s"
-  allowedDomains:
-    - api.z.ai:443
-    - api.tavily.com:443
-    - api.deepseek.com:443
-    - api.freestyle.sh:443
-    - api.stepfun.ai:443
+permissions:
+  network:
+    allow:
+      - api.z.ai:443
+      - api.tavily.com:443
+      - api.deepseek.com:443
+      - api.freestyle.sh:443
+      - api.stepfun.ai:443
 
 # ---------------------------------------------------------------------------
 # Commands — install pi-shared skills and extensions
 # ---------------------------------------------------------------------------
-commands:
+setup:
   install:
     - command: "pi install git:github.com/shaftoe/pi-shared"
       user: "1000"

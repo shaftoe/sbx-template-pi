@@ -31,17 +31,17 @@ Once inside the sandbox, run `pi` to start the coding agent.
 
 ### Using the Generic Kit (most providers)
 
-The [`sbx-kits/pi/`](sbx-kits/pi/) directory provides a **generic agent kit** that works with Anthropic, OpenAI, DeepSeek, Kimi, Mistral, z.ai, and more. Pi is installed at sandbox creation via npm.
+The [`sbx-kits/pi/`](sbx-kits/pi/) directory provides a **generic sandbox kit** (kit-spec v2) that works with Anthropic, OpenAI, DeepSeek, Kimi, Mistral, z.ai, and more. Pi is installed at sandbox creation via npm.
 
 ```bash
-# Set at least one provider key on your host
-export ANTHROPIC_API_KEY=sk-ant-...
+# Set at least one provider key in the sbx secret store
+sbx secret set ANTHROPIC_API_KEY=sk-ant-...
 
-# Run from a local clone
-sbx run --kit ./sbx-kits/pi pi
+# Run from a local clone (the sandbox kit replaces the agent name)
+sbx run ./sbx-kits/pi
 
 # ...or directly from the GitHub repo
-sbx run --kit "git+https://github.com/shaftoe/sbx-template-pi.git#dir=sbx-kits/pi" pi
+sbx run "git+https://github.com/shaftoe/sbx-template-pi.git#dir=sbx-kits/pi"
 ```
 
 #### Known limitation
@@ -56,26 +56,26 @@ sbx ls # list running sandboxes
 sbx exec -it <sandbox-name> pi
 
 # Option 2: Always pass --kit when re-running
-sbx run --kit ./sbx-kits/pi/ pi
+sbx run ./sbx-kits/pi/
 
 # Option 3: setup aliases, e.g:
-alias sbx-new='sbx run --kit git+https://github.com/shaftoe/sbx-template-pi.git#dir=sbx-kits/pi-base/ --kit git+https://github.com/shaftoe/sbx-template-pi.git#dir=sbx-kits/pi-extras/ pi' # create a new sandbox
-alias sbx-attach='sbx run --kit git+https://github.com/shaftoe/sbx-template-pi.git#dir=sbx-kits/pi-base/ pi' # attach to an existing sandbox
+alias sbx-new='sbx run git+https://github.com/shaftoe/sbx-template-pi.git#dir=sbx-kits/pi-base --kit git+https://github.com/shaftoe/sbx-template-pi.git#dir=sbx-kits/pi-extras' # create a new sandbox
+alias sbx-attach='sbx run git+https://github.com/shaftoe/sbx-template-pi.git#dir=sbx-kits/pi-base' # attach to an existing sandbox
 ```
 
 ### Stacking the Extras Mixin
 
-The [`sbx-kits/pi-extras/`](sbx-kits/pi-extras/) mixin adds a couple of Pi extensions to provide an example on how to use mixin kits, you can add it to any agent kit just adding another `--kit` flag:
+The [`sbx-kits/pi-extras/`](sbx-kits/pi-extras/) mixin adds a couple of Pi extensions to provide an example on how to use mixin kits, you can add it to any sandbox kit just adding another `--kit` flag:
 
 ```bash
 # Generic kit + extras
-sbx run --kit ./sbx-kits/pi --kit ./sbx-kits/pi-extras/ pi
+sbx run ./sbx-kits/pi --kit ./sbx-kits/pi-extras/
 
 # With GitHub urls
-sbx run --kit "git+https://github.com/shaftoe/sbx-template-pi.git#dir=sbx-kits/pi" --kit "git+https://github.com/shaftoe/sbx-template-pi.git#dir=sbx-kits/pi-extras" pi
+sbx run "git+https://github.com/shaftoe/sbx-template-pi.git#dir=sbx-kits/pi" --kit "git+https://github.com/shaftoe/sbx-template-pi.git#dir=sbx-kits/pi-extras"
 ```
 
-Refer to <https://docs.docker.com/ai/sandboxes/customize/kits/> for more details.
+Refer to <https://docs.docker.com/ai/sandboxes/customize/kits-v2/> for more details.
 
 ## What's in the Image
 

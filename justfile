@@ -43,13 +43,13 @@ run:
 
 # --- Kit shortcuts ---
 
-# base pre-baked image
+# base pre-baked image (v2 sandbox kits replace the agent name)
 kit-run-base:
-    sbx run --kit ./sbx-kits/pi-base/ pi
+    sbx run ./sbx-kits/pi-base/
 
 # base kit + extras mixin
 kit-run-base-full:
-    sbx run --kit ./sbx-kits/pi-base/ --kit ./sbx-kits/pi-extras/ pi
+    sbx run ./sbx-kits/pi-base/ --kit ./sbx-kits/pi-extras/
 
 # Generic kit + extras mixin (legacy)
 kit-run-legacy:
