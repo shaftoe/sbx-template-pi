@@ -42,12 +42,12 @@ credentials:
         - domain: api.freestyle.sh
           scheme: bearer
 
-  - service: stepfun
+  - service: openrouter
     apiKey:
-      name: STEP_API_KEY
+      name: OPENROUTER_API_KEY
       proxyManaged: true
       inject:
-        - domain: api.stepfun.ai
+        - domain: openrouter.ai
           scheme: bearer
 
   - service: tavily
@@ -76,7 +76,7 @@ permissions:
       - api.tavily.com:443
       - api.deepseek.com:443
       - api.freestyle.sh:443
-      - api.stepfun.ai:443
+      - openrouter.ai:443
 
 # ---------------------------------------------------------------------------
 # Commands — install pi-shared skills and extensions
@@ -95,7 +95,7 @@ setup:
       user: "1000"
     - command: "pi install npm:@alexanderfortin/pi-deepseek-usage"
       user: "1000"
-    - command: "pi install npm:@alexanderfortin/pi-stepfun-usage"
+    - command: "pi install npm:@alexanderfortin/pi-openrouter-usage"
       user: "1000"
     - command: "pi install npm:@alexanderfortin/pi-loaded-tools"
       user: "1000"
