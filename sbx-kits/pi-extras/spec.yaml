@@ -83,7 +83,7 @@ permissions:
 # ---------------------------------------------------------------------------
 setup:
   install:
-    - command: "pi install git:github.com/shaftoe/pi-shared"
+    - command: "pi install git:forge.l3x.in/alex/pi-shared"
       user: "1000"
     - command: "pi install npm:@alexanderfortin/pi-zai-usage"
       user: "1000"
